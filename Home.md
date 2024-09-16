@@ -1,7 +1,7 @@
 # OpenAce Conspicuity Device
 
-[!NOTE]  
-I am in the process of uploading the necessary files to GitHub. More will be added soon, including the OpenSCAD case, KiCAD PCB files, unit tests for the source code, and additional resources.
+> [!NOTE]  
+> I am in the process of uploading the necessary files to GitHub. More will be added soon, including the OpenSCAD case, KiCAD PCB files, unit tests for the source code, and additional resources.
 
 The OpenAce Conspicuity device is designed for General Aviation pilots flying in areas where multiple protocols, such as OGN, Flarm, and ADS-L, are used. It can transmit and receive multiple protocols simultaneously (excluding sending ADS-B) using one or more transceiver modules. All received traffic is sent to your Electronic Flight Bag (EFB), such as SkyDemon, via the GLD90 protocol.
 
@@ -32,5 +32,5 @@ other reasons.
 
 ## Getting Started
 
-[!NOTE]  
-Build instructions follow soon
+> [!NOTE]  
+> Build instructions follow soon
