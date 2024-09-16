@@ -1,9 +1,8 @@
-# Table of Contents
-
-- [Home](Home.md)
-- [Getting Started](Home.md#Getting-Started)
-  - [OpenAce Lite](OpenAce Lite.md)
-  - [OpenAce](OpenAce.md)
-- []For Developers](For-Developers.md)
-- [License](License.md)
-
+<ul>
+  <li>Top level page
+    <ul>
+      <li>Sub-page</li>
+      <li>Sub-page two</li>
+    </ul>
+</li>
+</ul>
