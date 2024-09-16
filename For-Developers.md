@@ -39,14 +39,17 @@ Documentation used:
 * [Pico on a MAC](https://blog.smittytone.net/2021/02/02/program-raspberry-pi-pico-c-mac/)
 * [Pico Probe scroll to page 60](https://datasheets.raspberrypi.com/pico/getting-started-with-pico.pdf)
 
+I have installed everything in a directory called `/opt/pico` to keep things together.
+
 * Install the SDK:
-  * In Terminal, go to your projects directory, eg. /opt/pico
-  * Run git clone -b master --recurse-submodules https://github.com/raspberrypi/pico-sdk.git
+  * In Terminal, go to your projects directory, eg. `/opt/pico`
+  * Run `git clone -b master --recurse-submodules https://github.com/raspberrypi/pico-sdk.git`
   * Edit your `.bash_profile` or `.zshrc` and add: `export PICO_SDK_PATH="/opt/pico/pico-sdk"`
-* Install Free-RTOS
-  * cd /opt/pico
-  * git clone -b master --recurse-submodules https://github.com/FreeRTOS/FreeRTOS-Kernel
-  * Edit your .bash_profile or .zshrc and add: `export FREERSTOS_KERNEL_PATH="/opt/pico/FreeRTOS-Kernel"`
+* Install FreeRTOS
+  ```cd /opt/pico
+  git clone -b master --recurse-submodules https://github.com/FreeRTOS/FreeRTOS-Kernel
+  Edit your .bash_profile or .zshrc and add: `export FREERSTOS_KERNEL_PATH="/opt/pico/FreeRTOS-Kernel"
+```
 
 * Install the toolchain, don't use brew it seems to be broken:
   * Download toolchain from [Arm GNU Toolchain](https://developer.arm.com/downloads/-/gnu-rm)
