@@ -20,7 +20,7 @@ docker build -t openace-build-image .
 
 And to build the project itself you only have to issue in the same `src` directory.
 ```
-docker run --rm -v "$DIR":/opt/src openace-build-image
+docker run --rm -v $(pwd):/opt/src openace-build-image
 ```
 
 The first build will take some time to complete. However when you modify the subsequent build files they will be a lot faster because the docker container has been build and all your compiled modules will be re-used and only teh changes will be compiled.
