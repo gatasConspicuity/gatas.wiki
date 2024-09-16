@@ -1,10 +1,13 @@
-# There are a few ways to to start developing parts of OpenAce. 
+# For developers
+
+This section describes how to make code modifications and create a new [uf2](https://github.com/microsoft/uf2) file that can be put on OpenAce.
 
 For simple changes or small bug fixes it's usually easer to use the docker container. Compilation will be slower and you have to copy the openace.uf2 file manually to your PICO. However, you only need docker install and all work is done in the container
 
 For all methods, you do need a the repository installed locally, here is how to do that:
 
 
+# Getting the source
 This will get the repository, and get all submodules
 ```
 git clone --recurse-submodules https://github.com/rvt/OpenAce
