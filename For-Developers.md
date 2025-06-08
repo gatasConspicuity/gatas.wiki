@@ -1,99 +1,185 @@
-# For developers
+# For Developers
 
-This section describes how to make code modifications and create a new [uf2](https://github.com/microsoft/uf2) file that can be put on OpenAce.
+[<img src="img/Discord-Logo-Blurple.png" height="45px">](https://discord.gg/SRSVqchq) 
 
-For simple changes or small bug fixes it's usually easer to use the docker container. Compilation will be slower and you have to copy the openace.uf2 file manually to your PICO. However, you only need docker install and all work is done in the container
+This guide describes how to modify the GA/TAS codebase and create a new [UF2](https://github.com/microsoft/uf2) file for flashing onto the device.
 
-For all methods, you do need a the repository installed locally, here is how to do that:
+For small changes or bug fixes, using the Docker container is often the easiest method. While compilation is slower and the resulting `gatas.uf2` file must be manually copied to your Pico, this approach requires only Docker and no other toolchain setup. The Docker build chain is daily tested [Github Action of GA/TAS](https://github.com/rvt/openace/actions)
 
+> 🚨 Regardless of your build method, you must have the source repository cloned locally.
 
-# Getting the source
-This will get the repository, and get all submodules
+---
+
+## Getting the Source
+
+Clone the repository and initialize all submodules:
+
+```bash
+git clone --recurse-submodules https://github.com/rvt/openace
 ```
-git clone --recurse-submodules https://github.com/rvt/OpenAce
-```
 
-## How to build with docker
+---
 
-Within the OpenAce directory issue:
-```
+## Building with Docker
+
+### Step 1: Build the Docker Image
+
+From the `src` directory:
+
+```bash
 cd src
 docker build -t openace-build-image .
 ```
 
-And to build the project itself you only have to issue in the same `src` directory.
-```
-docker run --rm -v $(pwd):/opt/src openace-build-image
-```
+### Step 2: Build the Firmware
 
-The first build will take some time to complete. However when you modify the subsequent build files they will be a lot faster because the docker container has been build and all your compiled modules will be re-used and only teh changes will be compiled.
+Still within the `src` directory:
 
-
-## How to setup the development environment
-
-### Installing the Tools (MAC)
-
-> [!CAUTION]
-> How have not tested this in a while, do let me know if you find any issues with this.
-
-Documentation used: 
-* [Pico Getting Started](https://datasheets.raspberrypi.com/pico/getting-started-with-pico.pdf)
-* [Pico SDK](https://www.raspberrypi.com/documentation/pico-sdk/misc.html#boot_uf2)
-* [Pico on a MAC](https://blog.smittytone.net/2021/02/02/program-raspberry-pi-pico-c-mac/)
-* [Pico Probe scroll to page 60](https://datasheets.raspberrypi.com/pico/getting-started-with-pico.pdf)
-
-I have installed everything in a directory called `/opt/pico` to keep things together.
-
-* Install the SDK:
-  * In Terminal, go to your projects directory, eg. `/opt/pico`
-  * Run `git clone -b master --recurse-submodules https://github.com/raspberrypi/pico-sdk.git`
-  * Edit your `.bash_profile` or `.zshrc` and add: `export PICO_SDK_PATH="/opt/pico/pico-sdk"`
-* Install FreeRTOS
-  ```cd /opt/pico
-  git clone -b master --recurse-submodules https://github.com/FreeRTOS/FreeRTOS-Kernel
-  Edit your .bash_profile or .zshrc and add: `export FREERSTOS_KERNEL_PATH="/opt/pico/FreeRTOS-Kernel"
+```bash
+docker run --rm -e PICO_PLATFORM=rp2040 -e PICO_BOARD=pico_w -v $(pwd):/opt/src openace-build-image
 ```
 
-* Install the toolchain, don't use brew it seems to be broken:
-  * Download toolchain from [Arm GNU Toolchain](https://developer.arm.com/downloads/-/gnu-rm)
-  * Add `export PATH=/Applications/ARM/bin:$PATH` to you `.zshrc` or `.bash_profile`
-  * Add `export PICO_TOOLCHAIN_PATH="/Applications/ARM"`
-* Configure the IDE:
-  * Run — or install and then run — Microsoft Visual Studio Code.
-  * Click on the Extensions icon.
-  * Enter CMake Tools in the search field.
-  * Locate CMake Tools by Microsoft and click Install.
 
-* From within Visual Studio Code, open the folder src.
-* When CMakeTools asks you if to configure project, say yes.
-* When asked to select a kit, select GCC for arm-none-eabi x.y.z.
+The first build may take a while, but subsequent builds will be significantly faster since Docker caches the build environment and reuses compiled modules. In addition only changed sourcesfiles will be compiled.
+The resulting uf2 can be found in: `src/pico/release_build_docker/gatas.uf2`
 
-Install OpenOCD (Strongly recommended if you want to develop on this board) from [openocd](https://github.com/xpack-dev-tools/openocd-xpack/releases) the one from brew did not work
-and set "cortex-debug.openocdPath": `<your install path>/bin/openocd` in `settings.json`
+---
 
-A launch configuration is included for Visual Studio Code
+## Setting Up a Native Development Environment (macOS)
+
+> ⚠️ This setup has not been tested recently. Please report any issues you encounter.
+
+### References
+
+* [Getting Started with Raspberry Pi Pico (PDF)](https://datasheets.raspberrypi.com/pico/getting-started-with-pico.pdf)
+* [Pico SDK Documentation](https://www.raspberrypi.com/documentation/pico-sdk/)
+* [Programming the Pico on macOS](https://blog.smittytone.net/2021/02/02/program-raspberry-pi-pico-c-mac/)
+
+### SDK Installation
+
+Assume all installations are done in `/opt/pico`:
+
+```bash
+cd /opt/pico
+git clone -b master --recurse-submodules https://github.com/raspberrypi/pico-sdk.git
+```
+
+Add to your shell profile (e.g., `.zshrc` or `.bash_profile`):
+
+```bash
+export PICO_SDK_PATH="/opt/pico/pico-sdk"
+```
+
+### FreeRTOS
+
+```bash
+cd /opt/pico
+git clone -b master --recurse-submodules https://github.com/FreeRTOS/FreeRTOS-Kernel
+```
+
+Add to shell profile:
+
+```bash
+export FREERTOS_KERNEL_PATH="/opt/pico/FreeRTOS-Kernel"
+```
+
+### Toolchain
+
+Do not use Homebrew. Instead:
+
+* Download from [Arm GNU Toolchain](https://developer.arm.com/downloads/-/gnu-rm)
+* Install to `/Applications/ARM`
+* Update shell profile:
+
+```bash
+export PATH="/Applications/ARM/bin:$PATH"
+export PICO_TOOLCHAIN_PATH="/Applications/ARM"
+```
+
+The Toolchain is daily tested in github: [Github Action of GA/TAS](https://github.com/rvt/openace/actions)
+
+
+### Visual Studio Code Setup
+
+1. Install [CMake Tools](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools) extension.
+2. Open the `root` folder in VSC by using 'Add Folder To Workspace'
+2. Open the `src/pico` folder in VSC 'Add Folder To Workspace'
+3. Allow VSC to configure the project.
+4. Choose the `GCC for arm-none-eabi` kit when asked
+
+### Debugging with OpenOCD
+
+* Install from [xPack OpenOCD Releases](https://github.com/xpack-dev-tools/openocd-xpack/releases)
+* Avoid Homebrew versions
+
+I installed it under: `/opt/pico/openocd`
+
+### VSCode Launch Configuration
+
+In `.vscode/launch.json`:
 
 ```json
-        { "name": "Pico Debug",
-        "device": "RP2040",
-        "gdbPath": "arm-none-eabi-gdb",
-        "cwd": "${workspaceRoot}",
-        "executable": "${command:cmake.launchTargetPath}",
-        "request": "launch",
-        "type": "cortex-debug",
-        "servertype": "openocd",
-        "configFiles": [
-          "interface/cmsis-dap.cfg",
-          "target/rp2040.cfg"
-        ],
-        "svdFile": "${env:PICO_SDK_PATH}/src/rp2040/hardware_regs/rp2040.svd",
-        "runToEntryPoint": "",
-        "showDevDebugOutput": "raw",
-        "postRestartCommands": [
-          "break main",
-          "continue"
-        ]
-      },
+{
+  "name": "Pico Debug",
+  "type": "cortex-debug",
+  "request": "launch",
+  "servertype": "openocd",
+  "device": "RP2040",
+  "cwd": "${workspaceRoot}",
+  "executable": "${command:cmake.launchTargetPath}",
+  "gdbPath": "arm-none-eabi-gdb",
+  "configFiles": [
+    "interface/cmsis-dap.cfg",
+    "target/rp2040.cfg"
+  ],
+  "svdFile": "${env:PICO_SDK_PATH}/src/rp2040/hardware_regs/rp2040.svd",
+  "runToEntryPoint": "",
+  "showDevDebugOutput": "raw",
+  "postRestartCommands": [
+    "break main",
+    "continue"
+  ]
+}
 ```
 
-If you get something like _adapter speed_ then add `adapter speed 12000` to `target/rp2040.cfg` (in openocd configuration directory) 
+If you encounter adapter speed errors, add the following to `/opt/pico/openocd/openocd/scripts/target/rp2040.cfg`:
+
+```bash
+adapter speed 12000
+```
+
+---
+
+## Opening the Project in VS Code
+
+1. Launch a new VS Code window and open the root GA/TAS directory.
+2. Use "Add Folder to Workspace" to include the `Pico` directory.
+
+Your workspace should now contain the base and `Pico` folders.
+
+Your screen should look like this:
+![vsc-compile.png](img/vsc-compile.png)
+
+---
+
+## Debugging and Monitoring
+
+To start a debug session:
+
+* Click the debug icon in the left panel
+* Select **Pico Debug** configuration
+* Click the green play icon
+
+If everything is set up correctly, GDB and OpenOCD will start, flash your firmware, and begin debugging.
+
+![vsc-compile.png](img/gdbserver.png)
+To monitor GA/TAS output via serial:
+
+```bash
+minicom -D /dev/cu.usbmodem14102
+```
+
+![vsc-compile.png](img/minicom.png)
+
+Replace the device path as needed.
+
