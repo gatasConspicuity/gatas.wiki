@@ -1,6 +1,4 @@
-# For Developers
-
-[<img src="img/Discord-Logo-Blurple.png" height="45px">](https://discord.gg/SRSVqchq) 
+[<img src="img/Discord-Logo-Blurple.png" height="45px">](https://discord.gg/SRSVqchq)
 
 This guide describes how to modify the GA/TAS codebase and create a new [UF2](https://github.com/microsoft/uf2) file for flashing onto the device.
 

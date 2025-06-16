@@ -34,7 +34,7 @@ The PCB measures approximately 8x9 cm.
 | -------------------------------------- | --- |
 | ![Plane Pulse](img/pulse/1.png) | ![Pulse materials](img/pulse/2.png)   | 
 
-[Build Instructions for GA/TAS Pulse](gatas-Pulse.md)
+[Build Instructions for GA/TAS Pulse](https://github.com/rvt/openace/wiki/gatas-Pulse)
 
 ---
 
