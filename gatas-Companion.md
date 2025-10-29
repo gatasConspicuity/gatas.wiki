@@ -1,6 +1,6 @@
 # GA/TAS Companion
 
-[<img src="img/Discord-Logo-Blurple.png" height="45px">](https://discord.gg/SRSVqchq)
+[<img src="img/Discord-Logo-Blurple.png" height="45px">](https://discord.gg/J6mXTcWndS)
 
 The **GA/TAS Companion** is an application currently under development for Android and iOS. It is designed to work in conjunction with **GA/TAS Pulse** or **GA/TAS** devices.
 
