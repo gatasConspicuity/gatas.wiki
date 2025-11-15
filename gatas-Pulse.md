@@ -167,6 +167,16 @@ Observe the schematic below carefully. It's designed so you can charge the batte
 
 There are a few wires that need soldering, including the switch. Some wires might need to be extended. Ensure that each wire is soldered neatly and loosely to allow easy assembly and disassembly later. This also helps handle vibrations better.
 
+### Step 6.4: Optionally solder PPS
+
+If you want tighter timing for both receiving and transmitting of radio frames (recommended), you can solder the PPS R0 pad on the L76B module. You can just put a tiny solder blob.
+Be warned: it’s a tiny pad, and most people won’t want to attempt it. Honestly, it’s a mystery why Waveshare didn’t just add a little switch for this.
+When you did solder it, do not forget to disable *'Software Based PPS'* in the Configuration of the L76B GPS.
+
+Once GPS lock is acquired, both the led of the GPS (red) and Raspberry PICO (Green) should blink in sync. 
+
+<img src="img/pulse/15.png" width="800px">  
+
 ---
 
 ## Additional Resources
