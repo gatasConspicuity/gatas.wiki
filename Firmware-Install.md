@@ -1,4 +1,4 @@
-# Firmware Installation Guide
+# First Time Firmware Installation Guide
 
 [<img src="img/Discord-Logo-Blurple.png" height="45px">](https://discord.gg/SRSVqchq) 
 
