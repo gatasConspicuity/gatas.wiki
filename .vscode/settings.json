@@ -1,5 +1,5 @@
 {
     "markdown.copyFiles.destination": {
-        "*": "images/${documentBaseName/(.).*/$1/}/"
+        "*": "img/${documentBaseName/(...).*/$1/}/"
     }
 }
