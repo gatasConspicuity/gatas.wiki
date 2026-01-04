@@ -2,6 +2,13 @@
 
 [<img src="img/Discord-Logo-Blurple.png" height="45px">](https://discord.gg/SRSVqchq)
 
+
+--- 
+
+**Q**: What is the standard username and password of the hotspot of GA/TAS?
+
+**A**: SSD: **GATAS** password: **12345678** IP: [http://192.168.1.1](http://192.168.1.1)
+
 ---
 
 **Q**: What is GA/TAS?
@@ -53,15 +60,18 @@
 
 ---
 
-**Q**: After I turn of my hitspot, GA/TAS does not create a hotspot by itself
+**Q**: After I turn off my mobile hotspot, GA/TAS does not create its own hotspot. Why?
 
-**A**: GA/TAS will try connnect to any available network in the list. Once a connect drops, it will try other networks seemlessly and will not setup a hotspot by itself. Only when it never could connect to a hotspot, it will create it's own. This was created so tat if you phones battery this, you have time to connect a powerbank and once you phone is backup, GA/TAS will reconnect to your phone.
+**A**: GA/TAS always tries to connect to any known or available Wi-Fi network first.
+If the current connection drops, it will automatically and seamlessly try other networks from its list. During this process, it will not start its own hotspot.
+GA/TAS will only create its own hotspot if it has never been able to connect to any Wi-Fi network at all. 
+This behavior is intentional. It allows time to restore your phone’s hotspot (for example, by connecting a power bank when the phone battery dies). Once your phone is back online, GA/TAS will automatically reconnect to it.
 
 ---
 
-**Q**: My iPhone functions has a hotspot and want to use an other iPad with For Flight.
+**Q**: My iPhone functions has a hotspot and want to use an other iPad with ForeFlight.
 
-**A**: This is unfortunatly not possible, iPhone create a hotspot with network isolaution. This means that unfortunately we cannot provide GDL90 data to an other device connected to the hotspot. However, if the other device supports Bluetooth BLE, you can use that to provide NMEA data to your EFB, SkyDemon allows you to do this.
+**A**: This is unfortunately not possible, iPhone create a hotspot with network isolation. This means that unfortunately we cannot provide GDL90 data to an other device connected to the hotspot. However, if the other software supports Bluetooth BLE, you can use that to provide NMEA data to your EFB, SkyDemon allows you to do this, ForeFlight does not.
 
 ---
 
