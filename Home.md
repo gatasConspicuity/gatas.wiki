@@ -1,6 +1,6 @@
 # GA/TAS Conspicuity Device
 
-[<img src="img/Discord-Logo-Blurple.png" height="45px">](https://discord.gg/SRSVqchq)
+[<img src="img/Discord-Logo-Blurple.png" height="45px">](https://discord.gg/J6mXTcWndS)
 
 > ⚠️ **Disclaimer: Use at Your Own Risk**
 >
@@ -76,6 +76,6 @@ Most libraries are used "as-is." Some of them have been slightly modified for pe
 
 If you require further assistance or have specific questions about the GA/TAS PULSE firmware, soldering process, or case design, please refer to the project's GitHub repository or contact the maintainers directly.
 
-[<img src="img/Discord-Logo-Blurple.png" height="30px">](https://discord.gg/SRSVqchq)
+[<img src="img/Discord-Logo-Blurple.png" height="30px">](https://discord.gg/J6mXTcWndS)
 
 ---

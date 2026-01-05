@@ -1,6 +1,6 @@
 # First Time Firmware Installation Guide
 
-[<img src="img/Discord-Logo-Blurple.png" height="45px">](https://discord.gg/SRSVqchq) 
+[<img src="img/Discord-Logo-Blurple.png" height="45px">](https://discord.gg/J6mXTcWndS) 
 
 This guide provides step-by-step instructions for installing firmware on a Raspberry Pico using the `gatas-rpxxxx.uf2` file.
 
@@ -56,4 +56,4 @@ This guide provides step-by-step instructions for installing firmware on a Raspb
 
 ---
 
-For additional support, join the [GA/TAS Discord Community](https://discord.gg/SRSVqchq).
+For additional support, join the [GA/TAS Discord Community](https://discord.gg/J6mXTcWndS).

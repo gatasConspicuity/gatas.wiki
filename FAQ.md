@@ -1,6 +1,6 @@
 # GA/TAS PULSE Builder's Guide
 
-[<img src="img/Discord-Logo-Blurple.png" height="45px">](https://discord.gg/SRSVqchq)
+[<img src="img/Discord-Logo-Blurple.png" height="45px">](https://discord.gg/J6mXTcWndS)
 
 
 --- 

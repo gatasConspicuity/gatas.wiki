@@ -1,6 +1,6 @@
 # GA/TAS PULSE Builder's Guide
 
-[<img src="img/Discord-Logo-Blurple.png" height="45px">](https://discord.gg/SRSVqchq)
+[<img src="img/Discord-Logo-Blurple.png" height="45px">](https://discord.gg/J6mXTcWndS)
 
 GA/TAS Pulse is an easy to build with standard component version that has all the capabilities of GA/TAS,
 except it only uses one Tranceiver (SX1262) instead of two. It will still send and receive all the protocols and when a specific protocol is received, it will prioritice listing to protocols it receives. With a build in charger and a battery lifetime of around 20Hours it is the ideal no worries comopanion Traffic Awareness system.
@@ -193,6 +193,6 @@ Once GPS lock is acquired, both the led of the GPS (red) and Raspberry PICO (Gre
 
 If you require further assistance or have specific questions about the GA/TAS PULSE firmware, soldering process, or case design, please refer to the project's GitHub repository or contact the maintainers directly.
 
-[<img src="img/Discord-Logo-Blurple.png" height="30px">](https://discord.gg/SRSVqchq)
+[<img src="img/Discord-Logo-Blurple.png" height="30px">](https://discord.gg/J6mXTcWndS)
 
 ---
